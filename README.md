@@ -1,10 +1,10 @@
-# agent-memory-hub
+# cogmem
 
-Persistent project memory for coding agents, backed by local files, SQLite, optional Cognee processing, and Google Drive sync.
+Persistent project memory for developers and terminal-based coding agents, backed by local files, SQLite, optional Cognee processing, and Google Drive sync.
 
 ## Purpose
 
-`agent-memory-hub` gives agents and developers a stable project registry and per-project memory workspace that can survive machine changes. It is CLI-first in v0.1.0 and structured so deeper integrations with Codex, Claude Code, and Gemini CLI can be added later.
+`cogmem` gives you a stable project registry and per-project memory workspace that survives shell sessions and machine changes. It is CLI-first in `v0.1.0`, open-source, and structured so additional terminal integrations can be added without rewriting the core memory and sync layers.
 
 ## Features
 
@@ -14,7 +14,7 @@ Persistent project memory for coding agents, backed by local files, SQLite, opti
 - Google Drive sync with dry-run planning and conflict-safe downloads
 - Optional Cognee-backed ingestion and retrieval behind a fallback layer
 - Autosync worker with file locking
-- Adapter bootstrap generation for Codex, Claude Code, and Gemini CLI
+- Adapter bootstrap generation for a local agent, Claude Code, and Gemini CLI
 
 ## Architecture Overview
 
@@ -27,6 +27,13 @@ The application is organized into five layers:
 5. Adapter layer: lightweight target-specific bootstrap emitters
 
 See [docs/architecture.md](/home/mistral/cogmem/docs/architecture.md) for details.
+
+## Why It Feels Production-Ready
+
+- Deterministic local state with SQLite plus file manifests
+- Typed service-layer design with thin CLI commands
+- Test coverage across registry, memory, sync planning, conflict handling, bootstrap generation, and mocked Google auth
+- Optional remote sync that does not block the local product from working
 
 ## Install
 
@@ -73,7 +80,7 @@ uv run amh project list
 uv run amh memory add-decision ocr-engine --title "Use poppler" --body "Chosen for scanned PDF conversion"
 uv run amh memory build-repo-map ocr-engine
 uv run amh sync dry-run
-uv run amh adapter bootstrap ocr-engine --target codex
+uv run amh adapter bootstrap ocr-engine --target local-agent
 ```
 
 ## How To Test
@@ -92,7 +99,7 @@ make test-integration
 
 ## Roadmap
 
-- Deeper agent adapter integrations
+- Deeper terminal-agent integrations
 - More robust semantic retrieval and ranking
 - Optional hosted sync backends beyond Google Drive
 - Non-interactive JSON-first automation flows

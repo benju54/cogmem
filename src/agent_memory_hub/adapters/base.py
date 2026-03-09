@@ -4,6 +4,6 @@ from enum import StrEnum
 
 
 class AdapterTarget(StrEnum):
-    CODEX = "codex"
+    LOCAL_AGENT = "local-agent"
     CLAUDE_CODE = "claude-code"
     GEMINI_CLI = "gemini-cli"

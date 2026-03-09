@@ -79,7 +79,7 @@ def test_sync_adapter_and_doctor_commands(tmp_path: Path, monkeypatch) -> None: 
     once = runner.invoke(app, ["sync", "autosync", "once", "ocr-engine"])
     start = runner.invoke(app, ["sync", "autosync", "start", "ocr-engine", "--iterations", "1"])
     stop = runner.invoke(app, ["sync", "autosync", "stop"])
-    adapter = runner.invoke(app, ["adapter", "bootstrap", "ocr-engine", "--target", "codex"])
+    adapter = runner.invoke(app, ["adapter", "bootstrap", "ocr-engine", "--target", "local-agent"])
     doctor = runner.invoke(app, ["doctor"])
     login = runner.invoke(app, ["sync", "login-google"])
     disable = runner.invoke(app, ["sync", "disable", "ocr-engine"])

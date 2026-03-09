@@ -39,7 +39,7 @@ def test_adapter_service_bootstrap(
     project_service.create_project("OCR Engine", str(repo))
     adapter = AdapterService(registry_service, memory_service)
 
-    output = adapter.bootstrap("ocr-engine", "codex")
+    output = adapter.bootstrap("ocr-engine", "local-agent")
 
     assert output.exists()
-    assert output.name == ".session_bootstrap.codex.md"
+    assert output.name == ".session_bootstrap.local-agent.md"
